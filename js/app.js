@@ -9,6 +9,12 @@ const dateInput = document.getElementById("date");
 const addButton = document.getElementById("btn-add");
 const messageElement = document.getElementById("message");
 const summaryElement = document.getElementById("summary");
+// Giai đoạn 4
+const filterTypeSelect = document.getElementById("filter-type");
+const filterMonthInput = document.getElementById("filter-month");
+const sortSelect = document.getElementById("sort");
+const clearFilterButton = document.getElementById("btn-clear-filter");
+const listElement = document.getElementById("list");
 
 // ===== 2. DỮ LIỆU =====
 const wallet = new Wallet("Sinh viên");
@@ -35,6 +41,70 @@ function renderSummary() {
     // (Giai đoạn 5 thêm phần chi tiêu theo tháng vào đây)
 
     summaryElement.textContent = text;
+}
+// Giai đoạn 4: trả về MẢNG MỚI gồm các giao dịch khớp bộ lọc
+function filterTransactions(list, type, monthKey) {
+    const result = [];
+    for (const transaction of list) {
+        const isTypeMatched = type === "all" ||
+            (type === "expense" && transaction.isExpense()) ||
+            (type === "income" && !transaction.isExpense());
+        const isMonthMatched = monthKey === "" || getMonthKey(transaction.date) === monthKey;
+        if (isTypeMatched && isMonthMatched) {
+            result.push(transaction);
+        }
+    }
+    return result;
+}
+
+// Giai đoạn 4: sắp xếp ngay trên mảng được truyền vào (mảng này là bản sao)
+function sortTransactions(list, mode) {
+    switch (mode) {
+        case "oldest":
+            list.sort(function (a, b) {
+                return a.date.localeCompare(b.date) || a.id - b.id;
+            });
+            break;
+        case "amount-desc":
+            list.sort(function (a, b) {
+                return b.amount - a.amount;
+            });
+            break;
+        case "amount-asc":
+            list.sort(function (a, b) {
+                return a.amount - b.amount;
+            });
+            break;
+        default:   // "newest"
+            list.sort(function (a, b) {
+                return b.date.localeCompare(a.date) || b.id - a.id;
+            });
+    }
+}
+
+// Giai đoạn 4
+function renderList() {
+    const filtered = filterTransactions(wallet.getTransactions(), filterTypeSelect.value, filterMonthInput.value);
+    sortTransactions(filtered, sortSelect.value);
+
+    if (filtered.length === 0) {
+        listElement.textContent = "Không có giao dịch nào phù hợp.";
+        return;
+    }
+    let text = "";
+    let incomeTotal = 0;
+    let expenseTotal = 0;
+    for (const transaction of filtered) {
+        text += transaction.toText() + "\n";
+        if (transaction.isExpense()) {
+            expenseTotal += transaction.amount;
+        } else {
+            incomeTotal += transaction.amount;
+        }
+    }
+    text += "\n" + filtered.length + " giao dịch – thu " + formatMoney(incomeTotal) +
+        " – chi " + formatMoney(expenseTotal);
+    listElement.textContent = text;
 }
 
 function renderAll() {
