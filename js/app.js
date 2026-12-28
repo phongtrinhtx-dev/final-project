@@ -1,1 +1,2 @@
-console.log("Đã nạp đủ 3 file JavaScript.");
+// app.js – giao diện: đọc dữ liệu, gọi các lớp và hàm, hiển thị kết quả
+

@@ -19,3 +19,32 @@ function getMonthKey(isoDate) {
     const parts = isoDate.split("-");
     return parts[0] + "-" + parts[1];
 }
+// Trả về true nếu value có trong mảng list
+function isInList(value, list) {
+    for (const item of list) {
+        if (item === value) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Trả về chuỗi lỗi, hoặc "" nếu dữ liệu hợp lệ
+function validateTransaction(title, amount, category, date) {
+    if (title === "") {
+        return "Vui lòng nhập nội dung giao dịch.";
+    }
+    if (title.length > MAX_TITLE_LENGTH) {
+        return "Nội dung tối đa " + MAX_TITLE_LENGTH + " ký tự.";
+    }
+    if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_AMOUNT) {
+        return "Số tiền phải là số nguyên từ 1 đến " + formatMoney(MAX_AMOUNT) + ".";
+    }
+    if (!isInList(category, CATEGORIES)) {
+        return "Danh mục không hợp lệ.";
+    }
+    if (date === "") {
+        return "Vui lòng chọn ngày.";
+    }
+    return "";
+}
