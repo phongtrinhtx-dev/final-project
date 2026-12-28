@@ -56,7 +56,6 @@ function filterTransactions(list, type, monthKey) {
     }
     return result;
 }
-
 // Giai đoạn 4: sắp xếp ngay trên mảng được truyền vào (mảng này là bản sao)
 function sortTransactions(list, mode) {
     switch (mode) {
@@ -108,8 +107,10 @@ function renderList() {
 }
 
 function renderAll() {
+    renderList();      // giai đoạn 4
     renderSummary();
 }
+
 
 // ===== 4. SỰ KIỆN =====
 addButton.addEventListener("click", function () {

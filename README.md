@@ -7,5 +7,6 @@ Họ tên: Trịnh Phú Phong - Lớp CNTT
  - Kiểm tra tính hợp lệ của chuỗi và dữ liệu
  - Thêm ví tiền: Quản lý danh sách giao dịch
  - Bổ sung giao diện: đọc dữ liệu, gọi các lớp và hàm, hiển thị kết quả
-# Giai đoạn 4: Thống kê và biểu đồ
+# Giai đoạn 4: Danh sách lọc và sắp xếp: hiển thị danh sách giao dịch trong khu “Danh sách giao dịch”, lọc theo loại và theo tháng, sắp xếp. Danh sách tự cập nhật khi đổi bộ lọc hoặc thêm giao dịch.
+
 # Giai đoạn 5: Thực hiện các nhiệm vụ mở rộng
