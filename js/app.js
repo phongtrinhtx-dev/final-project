@@ -133,6 +133,17 @@ addButton.addEventListener("click", function () {
         renderAll();
     }
 });
+// Giai đoạn 4
+filterTypeSelect.addEventListener("change", renderAll);
+filterMonthInput.addEventListener("change", renderAll);
+sortSelect.addEventListener("change", renderAll);
+clearFilterButton.addEventListener("click", function () {
+    filterTypeSelect.value = "all";
+    filterMonthInput.value = "";
+    sortSelect.value = "newest";
+    renderAll();
+});
+
 
 // ===== 5. KHỞI ĐỘNG =====
 loadSampleData();
