@@ -48,3 +48,66 @@ function validateTransaction(title, amount, category, date) {
     }
     return "";
 }
+// Ví tiền: quản lý danh sách giao dịch (bao gói)
+class Wallet {
+    #transactions = [];
+    #nextId = 1;
+
+    constructor(owner) {
+        this.owner = owner;
+    }
+
+    // type: "income" hoặc "expense". Trả về giao dịch vừa tạo, hoặc null nếu loại không hợp lệ
+    addTransaction(type, title, amount, category, date) {
+        let transaction;
+        switch (type) {
+            case "income":
+                transaction = new Income(this.#nextId, title, amount, category, date);
+                break;
+            case "expense":
+                transaction = new Expense(this.#nextId, title, amount, category, date);
+                break;
+            default:
+                return null;
+        }
+        this.#transactions.push(transaction);
+        this.#nextId++;
+        return transaction;
+    }
+
+    getTransactions() {
+        return this.#transactions.concat();
+    }
+
+    getCount() {
+        return this.#transactions.length;
+    }
+
+    getBalance() {
+        let balance = 0;
+        for (const transaction of this.#transactions) {
+            balance += transaction.getSignedAmount();     // đa hình
+        }
+        return balance;
+    }
+
+    getTotalIncome() {
+        let total = 0;
+        for (const transaction of this.#transactions) {
+            if (!transaction.isExpense()) {
+                total += transaction.amount;
+            }
+        }
+        return total;
+    }
+
+    getTotalExpense() {
+        let total = 0;
+        for (const transaction of this.#transactions) {
+            if (transaction.isExpense()) {
+                total += transaction.amount;
+            }
+        }
+        return total;
+    }
+}
