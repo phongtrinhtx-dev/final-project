@@ -19,3 +19,95 @@ function getMonthKey(isoDate) {
     const parts = isoDate.split("-");
     return parts[0] + "-" + parts[1];
 }
+// Trả về true nếu value có trong mảng list
+function isInList(value, list) {
+    for (const item of list) {
+        if (item === value) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Trả về chuỗi lỗi, hoặc "" nếu dữ liệu hợp lệ
+function validateTransaction(title, amount, category, date) {
+    if (title === "") {
+        return "Vui lòng nhập nội dung giao dịch.";
+    }
+    if (title.length > MAX_TITLE_LENGTH) {
+        return "Nội dung tối đa " + MAX_TITLE_LENGTH + " ký tự.";
+    }
+    if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_AMOUNT) {
+        return "Số tiền phải là số nguyên từ 1 đến " + formatMoney(MAX_AMOUNT) + ".";
+    }
+    if (!isInList(category, CATEGORIES)) {
+        return "Danh mục không hợp lệ.";
+    }
+    if (date === "") {
+        return "Vui lòng chọn ngày.";
+    }
+    return "";
+}
+// Ví tiền: quản lý danh sách giao dịch (bao gói)
+class Wallet {
+    #transactions = [];
+    #nextId = 1;
+
+    constructor(owner) {
+        this.owner = owner;
+    }
+
+    // type: "income" hoặc "expense". Trả về giao dịch vừa tạo, hoặc null nếu loại không hợp lệ
+    addTransaction(type, title, amount, category, date) {
+        let transaction;
+        switch (type) {
+            case "income":
+                transaction = new Income(this.#nextId, title, amount, category, date);
+                break;
+            case "expense":
+                transaction = new Expense(this.#nextId, title, amount, category, date);
+                break;
+            default:
+                return null;
+        }
+        this.#transactions.push(transaction);
+        this.#nextId++;
+        return transaction;
+    }
+
+    getTransactions() {
+        return this.#transactions.concat();
+    }
+
+    getCount() {
+        return this.#transactions.length;
+    }
+
+    getBalance() {
+        let balance = 0;
+        for (const transaction of this.#transactions) {
+            balance += transaction.getSignedAmount();     // đa hình
+        }
+        return balance;
+    }
+
+    getTotalIncome() {
+        let total = 0;
+        for (const transaction of this.#transactions) {
+            if (!transaction.isExpense()) {
+                total += transaction.amount;
+            }
+        }
+        return total;
+    }
+
+    getTotalExpense() {
+        let total = 0;
+        for (const transaction of this.#transactions) {
+            if (transaction.isExpense()) {
+                total += transaction.amount;
+            }
+        }
+        return total;
+    }
+}
