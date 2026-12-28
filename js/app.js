@@ -1,0 +1,1 @@
+console.log("Đã nạp đủ 3 file JavaScript.");

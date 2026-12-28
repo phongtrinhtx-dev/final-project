@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Sổ thu chi cá nhân</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 760px;
+            margin: 20px auto;
+        }
+
+        section {
+            border: 1px solid #cccccc;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: inline-block;
+            min-width: 90px;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 8px;
+        }
+    </style>
+    <script src="js/utils.js" defer></script>
+    <script src="js/models.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <h1>Sổ thu chi cá nhân</h1>
+
+    <section>
+        <h2>Thêm giao dịch</h2>
+        <p>
+            <label for="type">Loại:</label>
+            <select id="type">
+                <option value="expense">Chi</option>
+                <option value="income">Thu</option>
+            </select>
+        </p>
+        <p>
+            <label for="title">Nội dung:</label>
+            <input type="text" id="title" placeholder="Ví dụ: Ăn trưa">
+        </p>
+        <p>
+            <label for="amount">Số tiền (đ):</label>
+            <input type="number" id="amount" min="1">
+        </p>
+        <p>
+            <label for="category">Danh mục:</label>
+            <select id="category">
+                <option value="Ăn uống">Ăn uống</option>
+                <option value="Đi lại">Đi lại</option>
+                <option value="Học tập">Học tập</option>
+                <option value="Giải trí">Giải trí</option>
+                <option value="Mua sắm">Mua sắm</option>
+                <option value="Thu nhập">Thu nhập</option>
+                <option value="Khác">Khác</option>
+            </select>
+        </p>
+        <p>
+            <label for="date">Ngày:</label>
+            <input type="date" id="date">
+        </p>
+        <button type="button" id="btn-add">Thêm giao dịch</button>
+        <p id="message"></p>
+    </section>
+
+    <section>
+        <h2>Danh sách giao dịch</h2>
+        <p>
+            <label for="filter-type">Hiển thị:</label>
+            <select id="filter-type">
+                <option value="all">Tất cả</option>
+                <option value="income">Chỉ khoản thu</option>
+                <option value="expense">Chỉ khoản chi</option>
+            </select>
+            <label for="filter-month">Tháng:</label>
+            <input type="month" id="filter-month">
+        </p>
+        <p>
+            <label for="sort">Sắp xếp:</label>
+            <select id="sort">
+                <option value="newest">Mới nhất trước</option>
+                <option value="oldest">Cũ nhất trước</option>
+                <option value="amount-desc">Số tiền giảm dần</option>
+                <option value="amount-asc">Số tiền tăng dần</option>
+            </select>
+            <button type="button" id="btn-clear-filter">Bỏ lọc</button>
+        </p>
+        <pre id="list"></pre>
+    </section>
+
+    <section>
+        <h2>Tổng quan</h2>
+        <pre id="summary"></pre>
+    </section>
+
+    <section>
+        <h2>Chi tiêu theo danh mục</h2>
+        <canvas id="chart" width="600" height="280" style="border: 1px solid #000000;"></canvas>
+    </section>
+</body>
+
+</html>
