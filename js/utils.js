@@ -110,4 +110,21 @@ class Wallet {
         }
         return total;
     }
+    // Mảng tổng chi theo từng danh mục, cùng thứ tự với CATEGORIES
+    getExpenseByCategory(monthKey) {
+        const totals = [];
+        for (let i = 0; i < CATEGORIES.length; i++) {
+            totals.push(0);
+        }
+        for (const transaction of this.#transactions) {
+            if (transaction.isExpense() && (monthKey === "" || getMonthKey(transaction.date) === monthKey)) {
+                for (let i = 0; i < CATEGORIES.length; i++) {
+                    if (CATEGORIES[i] === transaction.category) {
+                        totals[i] += transaction.amount;
+                    }
+                }
+            }
+        }
+        return totals;
+    }
 }
