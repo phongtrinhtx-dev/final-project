@@ -15,6 +15,15 @@ const filterMonthInput = document.getElementById("filter-month");
 const sortSelect = document.getElementById("sort");
 const clearFilterButton = document.getElementById("btn-clear-filter");
 const listElement = document.getElementById("list");
+// Giai đoạn 5
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+const BAR_WIDTH = 60;
+const BAR_GAP = 20;
+const CHART_LEFT = 30;
+const CHART_BOTTOM = 230;     // toạ độ y của trục ngang
+const MAX_BAR_HEIGHT = 180;   // cột cao nhất = 180 px
+
 
 // ===== 2. DỮ LIỆU =====
 const wallet = new Wallet("Sinh viên");
@@ -38,7 +47,23 @@ function renderSummary() {
     text += "Tổng chi:  " + formatMoney(wallet.getTotalExpense()) + "\n";
     text += "Số dư:     " + formatMoney(wallet.getBalance());
 
-    // (Giai đoạn 5 thêm phần chi tiêu theo tháng vào đây)
+    // --- Giai đoạn 5: chi tiêu theo tháng ---
+    const monthKey = filterMonthInput.value;
+    const totals = wallet.getExpenseByCategory(monthKey);
+    let monthExpense = 0;
+    let topIndex = 0;
+    for (let i = 0; i < totals.length; i++) {
+        monthExpense += totals[i];
+        if (totals[i] > totals[topIndex]) {
+            topIndex = i;
+        }
+    }
+    text += "\n\nChi tiêu " + (monthKey === "" ? "mọi tháng" : "tháng " + monthKey) + ": " + formatMoney(monthExpense);
+    if (monthExpense > 0) {
+        text += "\nNhiều nhất: " + CATEGORIES[topIndex] + " (" +
+            Math.round(totals[topIndex] / monthExpense * 100) + "%)";
+    }
+    // --- hết phần giai đoạn 5 ---
 
     summaryElement.textContent = text;
 }
