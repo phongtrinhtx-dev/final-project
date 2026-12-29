@@ -66,6 +66,21 @@ function filterTransactions(list, type, monthKey, keyword = "") {
     }
     return result;
 }
+
+// Trả về chuỗi nhận xét 2 dòng về tình hình chi tiêu so với ngân sách tháng
+function getBudgetStatus(spent, budget) {
+    const percent = Math.round(spent / budget * 100);
+    const firstLine = "Ngân sách: " + formatMoney(budget) + " – đã dùng " + percent + "%";
+    let secondLine;
+    if (spent > budget) {
+        secondLine = "CẢNH BÁO: đã vượt ngân sách " + formatMoney(spent - budget) + ".";
+    } else if (spent >= budget * 0.8) {
+        secondLine = "Chú ý: sắp hết ngân sách, còn " + formatMoney(budget - spent) + ".";
+    } else {
+        secondLine = "Trong ngân sách, còn " + formatMoney(budget - spent) + ".";
+    }
+    return firstLine + "\n" + secondLine;
+}
 // Ví tiền: quản lý danh sách giao dịch (bao gói)
 class Wallet {
     #transactions = [];

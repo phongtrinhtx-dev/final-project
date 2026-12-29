@@ -9,6 +9,7 @@ const dateInput = document.getElementById("date");
 const addButton = document.getElementById("btn-add");
 const messageElement = document.getElementById("message");
 const summaryElement = document.getElementById("summary");
+const budgetInput = document.getElementById("budget");
 // Giai đoạn 4
 const filterTypeSelect = document.getElementById("filter-type");
 const filterMonthInput = document.getElementById("filter-month");
@@ -68,6 +69,18 @@ function renderSummary() {
             Math.round(totals[topIndex] / monthExpense * 100) + "%)";
     }
     // --- hết phần giai đoạn 5 ---
+
+    // --- Tự luyện 3: ngân sách tháng ---
+    const rawBudget = budgetInput.value.trim();
+    const budget = rawBudget === "" ? NaN : Number(rawBudget);
+    if (Number.isInteger(budget) && budget > 0) {
+        if (monthKey === "") {
+            text += "\n\nChọn một tháng ở phần Danh sách để theo dõi ngân sách.";
+        } else {
+            text += "\n\n" + getBudgetStatus(monthExpense, budget);
+        }
+    }
+    // --- hết phần tự luyện 3 ---
 
     summaryElement.textContent = text;
 }
@@ -251,6 +264,8 @@ clearFilterButton.addEventListener("click", function () {
 });
 // Tự luyện 01: gắn sự kiện xoá giao dịch
 deleteBtn.addEventListener('click', handleDeleteTransaction);
+// Tự luyện 3: cập nhật nhận xét ngân sách ngay khi gõ
+budgetInput.addEventListener("input", renderAll);
 // ===== 5. KHỞI ĐỘNG =====
 loadSampleData();
 renderAll();
