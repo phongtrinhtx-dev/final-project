@@ -48,6 +48,24 @@ function validateTransaction(title, amount, category, date) {
     }
     return "";
 }
+
+// Trả về MẢNG MỚI gồm các giao dịch khớp bộ lọc loại, tháng và từ khoá nội dung
+function filterTransactions(list, type, monthKey, keyword = "") {
+    const normalizedKeyword = keyword.trim().toLowerCase();
+    const result = [];
+    for (const transaction of list) {
+        const isTypeMatched = type === "all" ||
+            (type === "expense" && transaction.isExpense()) ||
+            (type === "income" && !transaction.isExpense());
+        const isMonthMatched = monthKey === "" || getMonthKey(transaction.date) === monthKey;
+        const isKeywordMatched = normalizedKeyword === "" ||
+            transaction.title.toLowerCase().includes(normalizedKeyword);
+        if (isTypeMatched && isMonthMatched && isKeywordMatched) {
+            result.push(transaction);
+        }
+    }
+    return result;
+}
 // Ví tiền: quản lý danh sách giao dịch (bao gói)
 class Wallet {
     #transactions = [];
