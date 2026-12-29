@@ -97,6 +97,12 @@
             <button type="button" id="btn-clear-filter">Bỏ lọc</button>
         </p>
         <pre id="list"></pre>
+        <!-- Thêm vào bên trong section Danh sách giao dịch -->
+        <div class="delete-controls">
+            <label for="delete-id">Mã cần xoá:</label>
+            <input type="number" id="delete-id" placeholder="Ví dụ: 2" min="1" step="1" />
+            <button type="button" id="btn-delete">Xoá giao dịch</button>
+        </div>
     </section>
 
     <section>
@@ -108,6 +114,7 @@
         <h2>Chi tiêu theo danh mục</h2>
         <canvas id="chart" width="600" height="280" style="border: 1px solid #000000;"></canvas>
     </section>
+
 </body>
 
 </html>

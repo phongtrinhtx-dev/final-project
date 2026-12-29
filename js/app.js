@@ -23,7 +23,11 @@ const BAR_GAP = 20;
 const CHART_LEFT = 30;
 const CHART_BOTTOM = 230;     // toạ độ y của trục ngang
 const MAX_BAR_HEIGHT = 180;   // cột cao nhất = 180 px
-
+// Tự luyện 01
+// 1. Khai báo DOM elements (đặt ở đầu file cùng các biến DOM khác)
+const deleteIdInput = document.querySelector('#delete-id');
+const deleteBtn = document.querySelector('#btn-delete');
+const messageEl = document.querySelector('#message');
 
 // ===== 2. DỮ LIỆU =====
 const wallet = new Wallet("Sinh viên");
@@ -39,7 +43,6 @@ function loadSampleData() {
     wallet.addTransaction("expense", "Cà phê nhóm", 45000, "Ăn uống", "2026-12-15");
     wallet.addTransaction("expense", "Áo khoác", 350000, "Mua sắm", "2026-11-20");
 }
-
 // ===== 3. HIỂN THỊ =====
 function renderSummary() {
     let text = "Chủ ví: " + wallet.owner + " – " + wallet.getCount() + " giao dịch\n";
@@ -66,6 +69,55 @@ function renderSummary() {
     // --- hết phần giai đoạn 5 ---
 
     summaryElement.textContent = text;
+}
+
+// Tự luyện 01: Hàm xử lý sự kiện xoá
+function handleDeleteTransaction() {
+    const rawValue = deleteIdInput.value.trim();
+    const id = Number(rawValue);
+
+    // ===== 3. HIỂN THỊ =====
+    function renderSummary() {
+        let text = "Chủ ví: " + wallet.owner + " – " + wallet.getCount() + " giao dịch\n";
+        text += "Tổng thu:  " + formatMoney(wallet.getTotalIncome()) + "\n";
+        text += "Tổng chi:  " + formatMoney(wallet.getTotalExpense()) + "\n";
+        text += "Số dư:     " + formatMoney(wallet.getBalance());
+
+        // --- Giai đoạn 5: chi tiêu theo tháng ---
+        const monthKey = filterMonthInput.value;
+        const totals = wallet.getExpenseByCategory(monthKey);
+        let monthExpense = 0;
+        let topIndex = 0;
+        for (let i = 0; i < totals.length; i++) {
+            monthExpense += totals[i];
+            if (totals[i] > totals[topIndex]) {
+                topIndex = i;
+            }
+        }
+        text += "\n\nChi tiêu " + (monthKey === "" ? "mọi tháng" : "tháng " + monthKey) + ": " + formatMoney(monthExpense);
+        if (monthExpense > 0) {
+            text += "\nNhiều nhất: " + CATEGORIES[topIndex] + " (" +
+                Math.round(totals[topIndex] / monthExpense * 100) + "%)";
+        }
+        // --- hết phần giai đoạn 5 ---
+
+        summaryElement.textContent = text;
+    }
+    //Tự luyện 01
+    // Kiểm tra trống, không phải số, không phải số nguyên, hoặc <= 0
+    if (rawValue === '' || !Number.isInteger(id) || id <= 0) {
+        messageEl.textContent = 'Mã giao dịch phải là số nguyên dương.';
+        return;
+    }
+
+    const removed = wallet.removeTransaction(id);
+    if (removed) {
+        messageEl.textContent = `Đã xoá giao dịch #${id}.`;
+        deleteIdInput.value = '';
+        renderAll(); // Cập nhật lại danh sách, tổng quan và biểu đồ
+    } else {
+        messageEl.textContent = `Không tìm thấy giao dịch #${id}.`;
+    }
 }
 // Giai đoạn 4: trả về MẢNG MỚI gồm các giao dịch khớp bộ lọc
 function filterTransactions(list, type, monthKey) {
@@ -203,8 +255,8 @@ clearFilterButton.addEventListener("click", function () {
     sortSelect.value = "newest";
     renderAll();
 });
-
-
+// Tự luyện 01: gắn sự kiện xoá giao dịch
+deleteBtn.addEventListener('click', handleDeleteTransaction);
 // ===== 5. KHỞI ĐỘNG =====
 loadSampleData();
 renderAll();

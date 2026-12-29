@@ -75,6 +75,16 @@ class Wallet {
         return transaction;
     }
 
+    // Xoá giao dịch theo id. Trả về true nếu xoá thành công, false nếu không tìm thấy
+    removeTransaction(id) {
+        const index = this.#transactions.findIndex((tx) => tx.id === id);
+        if (index === -1) {
+            return false;
+        }
+        this.#transactions.splice(index, 1);
+        return true;
+    }
+
     getTransactions() {
         return this.#transactions.concat();
     }
