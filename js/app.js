@@ -130,10 +130,45 @@ function renderList() {
         " – chi " + formatMoney(expenseTotal);
     listElement.textContent = text;
 }
+// Giai đoạn 5
+function drawChart() {
+    const totals = wallet.getExpenseByCategory(filterMonthInput.value);
 
+    // Chỉ vẽ các danh mục có chi tiêu
+    const labels = [];
+    const values = [];
+    let maxValue = 0;
+    for (let i = 0; i < CATEGORIES.length; i++) {
+        if (totals[i] > 0) {
+            labels.push(CATEGORIES[i]);
+            values.push(totals[i]);
+            maxValue = Math.max(maxValue, totals[i]);
+        }
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#000000";
+    ctx.font = "12px Arial";
+    if (values.length === 0) {
+        ctx.fillText("Chưa có khoản chi nào.", CHART_LEFT, CHART_BOTTOM / 2);
+        return;
+    }
+    ctx.fillRect(0, CHART_BOTTOM, canvas.width, 1);   // trục ngang
+
+    for (let i = 0; i < values.length; i++) {
+        const x = CHART_LEFT + i * (BAR_WIDTH + BAR_GAP);
+        const height = Math.round(values[i] / maxValue * MAX_BAR_HEIGHT);
+        ctx.fillStyle = values[i] === maxValue ? "#F26B2A" : "#2B2A84";
+        ctx.fillRect(x, CHART_BOTTOM - height, BAR_WIDTH, height);
+        ctx.fillStyle = "#000000";
+        ctx.fillText(Math.round(values[i] / 1000) + "k", x + 4, CHART_BOTTOM - height - 5);
+        ctx.fillText(labels[i], x, CHART_BOTTOM + 18);
+    }
+}
 function renderAll() {
     renderList();      // giai đoạn 4
     renderSummary();
+    drawChart();       // giai đoạn 5
 }
 
 
